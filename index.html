@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Майстер Спілкування - Інтерактивний урок</title>
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2196F3;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 20px 40px;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px dashed var(--accent-color);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        p.subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Tabs styling */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background-color: #e0e0e0;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #555;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Content styling */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .tab-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .tab-content li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .tab-content li::before {
+            content: '👉';
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Creative Task styling */
+        .creative-task {
+            margin-top: 40px;
+            background: linear-gradient(135deg, var(--secondary-color), #673AB7);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .creative-task h3 {
+            margin-top: 0;
+            font-size: 1.8em;
+            color: var(--accent-color);
+        }
+
+        .interactive-btn {
+            background-color: var(--accent-color);
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .interactive-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #role-display {
+            margin-top: 20px;
+            font-size: 1.5em;
+            font-weight: bold;
+            min-height: 40px;
+            color: #FFEB3B;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .tab-btn { width: 100%; text-align: center; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Майстер Спілкування</h1>
+        <p class="subtitle">Інтерактивний практикум для 6 класу</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'step1')">Крок 1. Старт</button>
+        <button class="tab-btn" onclick="openTab(event, 'step2')">Крок 2. Розвиток</button>
+        <button class="tab-btn" onclick="openTab(event, 'step3')">Крок 3. Етика</button>
+        <button class="tab-btn" onclick="openTab(event, 'step4')">Крок 4. Фініш</button>
+    </div>
+
+    <div id="step1" class="tab-content active">
+        <h2>Крок 1. Впевнений старт (Як розпочати розмову)</h2>
+        <p><em>Обери один із варіантів для початку бесіди:</em></p>
+        <ul>
+            <li><strong>Класичне привітання:</strong> Почни з простого «Привіт! Як справи?» або «Добрий день! Я радий/рада вас бачити».</li>
+            <li><strong>Увага до деталей:</strong> Зверни увагу на ситуацію навколо, наприклад: «Який чудовий сьогодні день, правда?» або «Цікава у вас книга. Можете розповісти про неї більше?».</li>
+            <li><strong>Відкрите запитання:</strong> Запитай те, що дозволить співрозмовнику говорити більше: «Що вас привело сюди?» або «Чим ви зараз займаєтесь?».</li>
+            <li><strong>Щирий інтерес:</strong> Покажи, що тебе дійсно цікавить думка співрозмовника: «Я давно хотів/хотіла запитати у вас про це».</li>
+        </ul>
+    </div>
+
+    <div id="step2" class="tab-content">
+        <h2>Крок 2. Активний розвиток (Як підтримувати бесіду)</h2>
+        <p><em>У процесі розмови використовуй ці прийоми:</em></p>
+        <ul>
+            <li><strong>Мова тіла:</strong> Демонструй зацікавленість — нахили голову, дивись у очі, кивай.</li>
+            <li><strong>Підтримка:</strong> Відповідай короткими фразами: «Так», «Я розумію», «Це цікаво».</li>
+            <li><strong>Коментування:</strong> Розвивай думку: «Це справді цікаво! Як ви це зрозуміли?» або «Розкажіть більше про цей випадок».</li>
+            <li><strong>Власний досвід:</strong> Додавай свої приклади: «Я теж був/була в подібній ситуації. У мене було так...».</li>
+            <li><strong>Зміна напрямку:</strong> Якщо тема вичерпана: «Ви згадували про подорожі. Куди б ви хотіли поїхати наступного разу?».</li>
+            <li><strong>Поглиблення:</strong> Став уточнювальні запитання: «Що було найважчим у цьому процесі?».</li>
+        </ul>
+    </div>
+
+    <div id="step3" class="tab-content">
+        <h2>Крок 3. Навігатор етичного спілкування</h2>
+        <p><em>Пам'ятай про ці 5 правил під час будь-якого діалогу:</em></p>
+        <ul>
+            <li><strong>Активне слухання:</strong> Намагайся справді зрозуміти співрозмовника, підтверджуй, що чуєш його думку.</li>
+            <li><strong>«Я-повідомлення»:</strong> Говори про власні відчуття («Я почуваюся розгублено...»), замість звинувачень («Ти мене дратуєш»).</li>
+            <li><strong>Повага до кордонів:</strong> Уникай непроханих порад та оціночних суджень. Слідкуй за невербальними сигналами.</li>
+            <li><strong>Чесність:</strong> Будь щирим, уникай маніпуляцій, а якщо не можеш дати відповідь — кажи про це прямо.</li>
+            <li><strong>Конструктивна критика:</strong> Оцінюй дії чи ситуацію, а не особистість людини. Роби це аргументовано та м'яко.</li>
+        </ul>
+    </div>
+
+    <div id="step4" class="tab-content">
+        <h2>Крок 4. Вдалий фініш (Як завершити розмову)</h2>
+        <p><em>Залиши приємне враження після бесіди:</em></p>
+        <ul>
+            <li><strong>Ввічливе прощання:</strong> Завершуй словами: «Дуже приємно було поспілкуватися! Дякую за цікаву розмову».</li>
+            <li><strong>Швидкий фініш:</strong> Якщо поспішаєш: «Мені треба бігти, але було чудово поговорити. Сподіваюся, скоро побачимось!».</li>
+            <li><strong>Домовленість:</strong> Якщо розмова не завершена: «Давай продовжимо цю тему наступного разу, мені дуже цікаво!».</li>
+        </ul>
+    </div>
+
+    <div class="creative-task">
+        <h3>💡 Творче завдання: "Інтерв'ю"</h3>
+        <p>Один учень стає інтерв'юером (ставить запитання), а інший — респондентом. Щоб було цікавіше, натисніть кнопку нижче, щоб випадково обрати роль для респондента!</p>
+        <button class="interactive-btn" onclick="generateRole()">Отримати роль</button>
+        <div id="role-display"></div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        // Ховаємо всі вкладки
+        var tabcontent = document.getElementsByClassName("tab-content");
+        for (var i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+
+        // Забираємо клас active у всіх кнопок
+        var tablinks = document.getElementsByClassName("tab-btn");
+        for (var i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+
+        // Показуємо поточну вкладку і додаємо клас active до кнопки, яку натиснули
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+
+    // Генератор випадкових ролей для гри
+    const roles = [
+        "Відомий співак/співачка 🎤",
+        "Винахідник машини часу ⏳",
+        "Популярний кіберспортсмен 🎮",
+        "Автор бестселерів 📚",
+        "Мандрівник, що обійшов весь світ 🌍",
+        "Капітан космічного корабля 🚀",
+        "Відомий еко-активіст 🌱",
+        "Просто ти сам(а) 😎"
+    ];
+
+    function generateRole() {
+        const display = document.getElementById("role-display");
+        // Проста анімація "перебирання"
+        let counter = 0;
+        let interval = setInterval(() => {
+            const randomRole = roles[Math.floor(Math.random() * roles.length)];
+            display.innerText = randomRole;
+            counter++;
+            if(counter > 10) {
+                clearInterval(interval);
+            }
+        }, 50);
+    }
+</script>
+
+</body>
+</html>
